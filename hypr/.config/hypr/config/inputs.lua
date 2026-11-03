@@ -2,6 +2,7 @@
 
 hl.config({
     input = {
+        kb_options = "caps:escape",
         -- sensitivity = -0.25,
         accel_profile = "flat",
         natural_scroll = true, -- mouse wheel (touchpad has its own setting below)
