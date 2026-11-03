@@ -15,7 +15,6 @@
 # Additionally, each config option is also explained in detail
 # on Ghostty's website, at https://ghostty.org/docs/config.
 
-theme = Kitty Default
 #Low Contrast
 # theme = iTerm2 Solarized Light
 # theme = iTerm2 Solarized Dark
@@ -39,7 +38,7 @@ resize-overlay = never
 gtk-titlebar-style = tabs
 background-opacity = 0.7
 
-scrollbar = never
+# scrollbar = never
 
 # custom-shader = ~/.config/ghostty/shaders/cursor_blaze.glsl
 # custom-shader = ~/.config/ghostty/shaders/mnoise.glsl

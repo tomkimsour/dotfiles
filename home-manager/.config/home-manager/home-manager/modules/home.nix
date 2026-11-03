@@ -26,6 +26,7 @@
     packages = with pkgs; [
       inputs.nix-search.packages.${system}.default
       anki
+      atuin
       dust
       direnv
       eza
@@ -33,7 +34,6 @@
       fd
       just
       lolcat
-      neovim
       ripgrep
       rustscan # rust nmap
       timer
