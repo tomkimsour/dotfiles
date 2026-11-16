@@ -1,0 +1,43 @@
+#!/bin/bash
+# Add a headless Hyprland output sized to the Moonlight client, for Sunshine prep commands.
+# Usage: sunshine-virtual-display do|undo   (reads SUNSHINE_CLIENT_WIDTH/HEIGHT/FPS, optional SUNSHINE_VD_SCALE)
+
+set -euo pipefail
+
+OUTPUT=SUNSHINE
+
+default_scale() {
+  local height=$1
+  if ((height >= 2160)); then
+    echo 2
+  elif ((height >= 1440)); then
+    echo 1.6
+  else
+    echo 1
+  fi
+}
+
+start() {
+  local width=${SUNSHINE_CLIENT_WIDTH:-1920}
+  local height=${SUNSHINE_CLIENT_HEIGHT:-1080}
+  local fps=${SUNSHINE_CLIENT_FPS:-60}
+  local scale=${SUNSHINE_VD_SCALE:-$(default_scale "$height")}
+
+  hyprctl monitors all -j | jq -e --arg o "$OUTPUT" 'any(.[]; .name == $o)' >/dev/null ||
+    hyprctl output create headless "$OUTPUT"
+  hyprctl eval "hl.monitor({ output = \"$OUTPUT\", mode = \"${width}x${height}@${fps}\", position = \"auto-right\", scale = \"$scale\" })"
+  hyprctl eval "hl.dispatch(hl.dsp.focus({ monitor = \"$OUTPUT\" }))"
+}
+
+stop() {
+  hyprctl output remove "$OUTPUT"
+}
+
+case "${1:-}" in
+do) start ;;
+undo) stop ;;
+*)
+  echo "usage: $(basename "$0") do|undo" >&2
+  exit 2
+  ;;
+esac
