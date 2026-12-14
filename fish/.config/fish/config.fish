@@ -15,6 +15,7 @@ alias vim 'nvim'
 alias lg 'lazygit'
 alias cd 'z'
 alias meteo "curl v2.wttr.in/Brest\?1F"
+alias j "just"
 
 # ctrl+y accepts the autosuggestion (overrides fish's default yank binding)
 bind ctrl-y accept-autosuggestion
@@ -31,3 +32,13 @@ zoxide init fish | source
 starship init fish | source
 
 set -U pure_color_mute 999999
+
+# pnpm
+set -gx PNPM_HOME '/home/thomasung/.local/share/pnpm'
+if test "$PATH[1]" != "$PNPM_HOME/bin"
+  set -gx PATH "$PNPM_HOME/bin" $PATH
+end
+# pnpm end
+
+# Hermes Agent command
+fish_add_path "$HOME/.local/bin"
