@@ -1,0 +1,16 @@
+{
+  "paper": {
+    "prefix": "paper",
+    "body": [
+      "[[paper]]",
+      "reference = \"@${1}\"",
+      "context = \"${2}\"",
+      "problematic = \"${3}\"",
+      "question = \"${4}\"",
+      "results = \"${5}\"",
+      "gaps = [\"${6}\"]",
+      "$0"
+    ],
+    "description": "paper note template for toml files"
+  }
+}
